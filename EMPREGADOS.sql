@@ -1,0 +1,72 @@
+CREATE DATABASE a25jorgemc_empregados;
+go
+use master
+use a25jorgemc_empregados;
+
+CREATE TABLE TCENTR(
+NUMCE smallint NOT NULL,
+NOMCE char(30) NOT NULL,
+SEÑAS char (40) NULL,
+
+CONSTRAINT PKCENTRO Primary Key (NUMCE),
+);
+
+CREATE TABLE TDPTO(
+NUMDE TINYINT NOT NULL,
+NUMCE smallint  NULL,
+DIREC smallint  NULL,
+TIDIR char(1) NOT NULL,
+PRESU DECIMAL(10,4),
+DEPDE TINYINT,
+NOMDE char (40) NOT NULL
+
+CONSTRAINT PKDEPART Primary Key (NUMDE),
+CONSTRAINT CHKTIDIR CHECK(TIDIR in ('P','F')),
+CONSTRAINT FKDEPCENTR Foreign Key (NUMCE) REFERENCES TCENTR ON UPDATE CASCADE ON DELETE NO ACTION,
+CONSTRAINT FKDEPRECURSIVA Foreign Key (DEPDE) REFERENCES TDPTO ON UPDATE NO ACTION ON DELETE NO ACTION,
+);
+
+CREATE TABLE TEMPLE(
+NUMEM smallint NOT NULL,
+NUMDE TINYINT NULL,
+EXTEL TINYINT,
+FECNA DATE,
+FECIN DATE,
+SALAR DECIMAL(10,4),
+COMIS DECIMAL(10,4),
+NUMHI TINYINT,
+NOMEM CHAR(30)
+
+CONSTRAINT PKTEMPLE Primary Key (NUMEM),
+CONSTRAINT FKTEMPLEDPTO Foreign Key (NUMDE) references TDPTO on update cascade on delete no action
+
+);
+
+Alter table TDPTO add  constraint FK_Director 
+   foreign key (DIREC) references TEMPLE(NUMEM); 
+
+Alter table TDPTO drop  FK_Director; 
+
+   -- CENTROS              NUMCE  NOMCE               SE?AS 
+--------------------------------------------------------------------------------------------
+INSERT INTO TCENTR VALUES (10,  'SEDE CENTRAL','C. ALCALA, 820, MADRID');
+INSERT INTO TCENTR VALUES (20,  'RELACION CON CLIENTES','C. ATOCHA, 405, MADRID');
+
+select * from tcentr
+
+-- DEPARTAMENTOS         NUMDE NUMCE DIREC TIDIR PRESU    DEPDE   NOMDE
+--------------------------------------------------------------------------------------------
+INSERT INTO TDPTO VALUES (110,  20, 180,  'P',   15,      100,  'DIRECC. COMERCIAL');
+INSERT INTO TDPTO VALUES (122,  10, 350,  'P',   6,       120,  'PROCESO DE DATOS');
+INSERT INTO TDPTO VALUES (100,  20, 260,  'P',   12,      NULL, 'DIRECCION GENERAL');
+INSERT INTO TDPTO VALUES (111,  20, 180,  'F',   11,      110,  'SECTOR INDUSTRIAL');
+INSERT INTO TDPTO VALUES (112,  20, 270,  'P',   9,       110,  'SECTOR SERVICIOS');
+INSERT INTO TDPTO VALUES (120,  10, 150,  'F',   3,       100,  'ORGANIZACI?N');
+INSERT INTO TDPTO VALUES (121,  10, 150,  'P',   2,       120,  'PERSONAL');
+INSERT INTO TDPTO VALUES (130,  10, 310,  'P',   2,       100,  'FINANZAS');
+INSERT INTO TDPTO VALUES (140,  10, NULL,  NULL, NULL,    100,  'MARKETING');
+
+	Select * from TDPTO;
+
+
+drop database a25jorgemc_empregados
